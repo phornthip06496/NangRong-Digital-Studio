@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>แจ้งความต้องการโปรเจกต์ | NangRong Digital Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">NangRong Digital Studio</a>
+    <a class="link" href="admin.html">สำหรับเจ้าหน้าที่</a>
+  </header>
+
+  <main class="wrap narrow">
+    <h1>เล่าโปรเจกต์ของคุณให้เราฟัง</h1>
+    <p class="lead">กรอกรายละเอียดคร่าวๆ ทีมงานจะติดต่อกลับพร้อมแนวทางและราคาประเมิน</p>
+
+    <form id="intake-form" novalidate>
+      <fieldset>
+        <legend>ข้อมูลติดต่อ</legend>
+        <div class="field">
+          <label for="customer_name">ชื่อ-นามสกุล <b>*</b></label>
+          <input id="customer_name" name="customer_name" autocomplete="name" required>
+          <small class="err"></small>
+        </div>
+        <div class="field">
+          <label for="company_name">ชื่อบริษัท / องค์กร</label>
+          <input id="company_name" name="company_name" autocomplete="organization">
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="phone">เบอร์โทรศัพท์ <b>*</b></label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="0812345678" autocomplete="tel" required>
+            <small class="err"></small>
+          </div>
+          <div class="field">
+            <label for="email">อีเมล</label>
+            <input id="email" name="email" type="email" autocomplete="email">
+            <small class="err"></small>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="contact_channel">ช่องทางที่สะดวกให้ติดต่อกลับ</label>
+            <select id="contact_channel" name="contact_channel">
+              <option value="โทรศัพท์">โทรศัพท์</option>
+              <option value="Line">Line</option>
+              <option value="อีเมล">อีเมล</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="contact_handle">Line ID (ถ้ามี)</label>
+            <input id="contact_handle" name="contact_handle" placeholder="@yourline">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>ความต้องการ</legend>
+        <div class="field">
+          <label for="service_type">ประเภทงาน <b>*</b></label>
+          <select id="service_type" name="service_type" required>
+            <option value="">เลือกประเภทงาน</option>
+            <option>เว็บไซต์องค์กร</option>
+            <option>ระบบจองคิว / ขายของออนไลน์</option>
+            <option>แดชบอร์ดจัดการข้อมูล</option>
+            <option>อื่นๆ</option>
+          </select>
+          <small class="err"></small>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="budget_range">งบประมาณโดยประมาณ</label>
+            <select id="budget_range" name="budget_range">
+              <option value="">ยังไม่ระบุ</option>
+              <option>ต่ำกว่า 20,000 บาท</option>
+              <option>20,000 – 50,000 บาท</option>
+              <option>50,000 – 100,000 บาท</option>
+              <option>มากกว่า 100,000 บาท</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="urgency">ความเร่งด่วน</label>
+            <select id="urgency" name="urgency">
+              <option value="normal">ปกติ (ไม่เกิน 2 เดือน)</option>
+              <option value="urgent">ด่วน (ภายใน 1 เดือน)</option>
+              <option value="asap">ด่วนมาก (ภายใน 2 สัปดาห์)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="requirements_detail">รายละเอียดโปรเจกต์ <b>*</b></label>
+          <textarea id="requirements_detail" name="requirements_detail" rows="6" placeholder="ธุรกิจของคุณทำอะไร ต้องการให้ระบบทำอะไรได้บ้าง มีเว็บตัวอย่างที่ชอบไหม" required></textarea>
+          <small class="err"></small>
+        </div>
+      </fieldset>
+
+      <button id="submit-btn" class="btn" type="submit">ส่งความต้องการ</button>
+      <p id="form-status" class="status" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

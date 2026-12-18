@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>จัดการคำขอ | NangRong Digital Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">NangRong Digital Studio</a>
+    <button id="logout-btn" class="link" hidden>ออกจากระบบ</button>
+  </header>
+
+  <main class="wrap">
+    <section id="login-view" class="narrow" hidden>
+      <h1>เข้าสู่ระบบเจ้าหน้าที่</h1>
+      <form id="login-form" class="card">
+        <div class="field"><label for="login-email">อีเมล</label><input id="login-email" type="email" autocomplete="username" required></div>
+        <div class="field"><label for="login-pass">รหัสผ่าน</label><input id="login-pass" type="password" autocomplete="current-password" required></div>
+        <button class="btn" type="submit">เข้าสู่ระบบ</button>
+        <p id="login-status" class="status" role="status"></p>
+      </form>
+    </section>
+
+    <section id="dash-view" hidden>
+      <h1>รายการคำขอจากลูกค้า</h1>
+      <div id="stats" class="stats"></div>
+
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="ค้นหาชื่อลูกค้า บริษัท หรือประเภทงาน" aria-label="ค้นหา">
+        <select id="filter-status" aria-label="กรองตามสถานะ"></select>
+        <select id="filter-service" aria-label="กรองตามประเภทงาน"></select>
+      </div>
+
+      <p id="list-status" class="status" role="status"></p>
+      <div id="list"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
